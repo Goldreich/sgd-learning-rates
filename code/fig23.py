@@ -1,4 +1,4 @@
-"""Reproduce Figures 2 and 3, including the original zero rows and legend order."""
+"""Reproduce Figures 2 and 3 from the archived error series or simulation."""
 
 import io
 
@@ -9,6 +9,10 @@ from PIL import Image
 
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
+
+# Row order in Figure 2's l3_error array: control, then three burn-in schedules.
+FIG2_DELTA = 1e-4
+FIG2_BETAS = (0.505, 0.6, 0.55, 0.505)
 
 
 @njit
@@ -30,9 +34,10 @@ def calc(num):
     if num == 2:
         n, d, reps, seed, rho = 250000, 100, 11, 1234, 0.5
         k = np.arange(n, dtype=float)
-        steps = [0.0001 ** (1 - 0.505) * np.maximum(k, 1) ** (-0.505)]
-        for b in [0.6, 0.55, 0.505]:
-            g = np.full(n, 0.0001 ** (1 - b))
+        control = FIG2_BETAS[0]
+        steps = [FIG2_DELTA ** (1 - control) * np.maximum(k, 1) ** (-control)]
+        for b in FIG2_BETAS[1:]:
+            g = np.full(n, FIG2_DELTA ** (1 - b))
             g[10000] = 0
             g[10001:] *= (k[10001:] - 10000) ** (-b)
             steps.append(g)
@@ -70,30 +75,23 @@ def draw(num, curves, side):
         a.set_xlabel("log(N steps)" if side else "N steps")
         a.legend(loc="lower left" if side else "upper right")
     if num == 2:
-        # The saved left panel omits '=0.01' in its first legend entry.
-        lab0 = r"No Burn-in, $\gamma_0=\delta^{1-\beta}$, $\beta$=0.505"
-        for j, lab, c in [
-            (0, lab0, "#2B9FC9"),
-            (1, r"Burn-in, $\gamma_0=\delta^{1-\beta}=0.025$, $\beta$=0.6", "#FFD166"),
-            (
-                3,
-                r"Burin-in, $\gamma_0=\delta^{1-\beta}=0.016$, $\beta$=0.55",
-                "#DF74B6",
-            ),
-            (2, r"Burn-in, $\gamma_0=\delta^{1-\beta}=0.01$, $\beta$=0.505", "#2AA72F"),
-        ]:
-            a.plot(
-                x,
-                np.log10(curves[j]),
-                label=lab.replace("Burin-in", "Burn-in") if side else lab,
-                color=c,
+        # Draw in legend order, looking up each exponent by its data row.
+        styles = [(0, "#2B9FC9"), (1, "#FFD166"), (3, "#DF74B6"), (2, "#2AA72F")]
+        for j, color in styles:
+            beta = FIG2_BETAS[j]
+            gamma0 = FIG2_DELTA ** (1 - beta)
+            schedule = "No burn-in" if j == 0 else "Burn-in"
+            label = (
+                rf"{schedule}, $\gamma_0=\delta^{{1-\beta}}\approx {gamma0:.5f}$, "
+                rf"$\beta={beta}$"
             )
+            a.plot(x, np.log10(curves[j]), label=label, color=color)
         a.axvline(
             x=4 if side else 10000,
             color="red",
             linestyle="--",
             linewidth=1,
-            label=r"burn in T=1/$\delta$=10000",
+            label=r"Burn-in $T=1/\delta=10000$",
         )
         a.set_xlabel("log N steps" if side else "N steps")
         a.legend(loc="lower left" if side else "upper right", fontsize="x-small")
