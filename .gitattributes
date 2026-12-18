@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.bin binary
+*.rds binary
+*.png binary
+*.npz binary
+*.csv text eol=lf
+*.svg text eol=lf -diff
+*.json text eol=lf
+*.ipynb text eol=lf

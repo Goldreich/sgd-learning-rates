@@ -1,0 +1,14 @@
+/reproduced/
+/notebooks/Figures/
+/notebooks/data/
+**/.ipynb_checkpoints/
+**/__pycache__/
+*.py[cod]
+*.nbc
+*.nbi
+.venv/
+.Rhistory
+.RData
+.ruff_cache/
+.DS_Store
+Thumbs.db
