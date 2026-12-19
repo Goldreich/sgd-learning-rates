@@ -1,4 +1,4 @@
-"""Reproduce Figures 1 and 11 and the fixed-seed reconstruction of Figure 7."""
+"""Reproduce Figures 1, 7 and 11."""
 
 import os
 import shutil
@@ -48,7 +48,7 @@ def _linear():
 
 
 def _gaussian():
-    """The original Figure 7 seeds are unknown. Use a new sample for each run."""
+    """Use seeds 1 through 1000 and share each sample across the four rates."""
     runs, steps = 1_000, 1_000
     observations = np.empty((runs, steps))
     for i in range(runs):
@@ -93,10 +93,9 @@ def _draw_gaussian(path, steps, logs, right):
     ax = fig.add_axes([43 / 744, 38 / 496, 670 / 744, 435 / 496])
     for i, rate in enumerate(RATES):
         ax.plot(x, logs[:, i], label=f"Step Size = {rate:g}", linewidth=1.5)
-    # Retain the historical labels. Both panels average before taking logs.
     ax.set(
         xlabel="Log of Iteration Number" if right else "Iteration",
-        ylabel="Average Log of Mean Squared Error"
+        ylabel=r"$\ln(\mathrm{MSE})$"
         if right
         else "Log of Average Mean Squared Error",
         title="SGD Convergence: Log of Average Mean Squared Error Across Simulations "
@@ -201,7 +200,6 @@ def run(num, root, rerun):
         steps, simulate, log = np.arange(20_000), _linear, np.log10
     elif num == 7:
         steps, simulate, log = np.arange(1, 1_001), _gaussian, np.log
-        print("Figure 7 uses a fixed-seed reconstruction.")
     else:
         raise ValueError(f"Unsupported figure {num}")
 

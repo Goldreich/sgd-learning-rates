@@ -25,6 +25,9 @@ uv run --python 3.12 python run.py --rerun
 # Run only the two main expectile experiments.
 uv run --python 3.12 python run.py --figures 4 5 --rerun
 
+# Rerun the Gaussian mean experiment and check both panels of Figure 7.
+uv run --python 3.12 python run.py --figures 7 --rerun
+
 # Regenerate Figures 8 and 13. Figure 6 shares the Figure 8 simulation.
 uv run --python 3.12 python run.py --figures 8 13 --rerun
 ```
@@ -51,7 +54,7 @@ Omit `--rerun` to plot the saved data. The output includes the panels for Figure
 | 4 | Expectile regression with burn-in, ω = 0.2 | [Python](code/expectile_figures.py) · [Panels](code/panels45.py) | [NPZ](data/expectile_l3_errors.npz) · [Settings](data/expectile_metadata.json) | [Left](figures/figure-4-left.png) · [Right](figures/figure-4-right.png) |
 | 5 | Expectile regression with burn-in, ω = 0.4 | [Python](code/expectile_figures.py) · [Panels](code/panels45.py) | [NPZ](data/expectile_l3_errors.npz) · [Settings](data/expectile_metadata.json) | [Left](figures/figure-5-left.png) · [Right](figures/figure-5-right.png) |
 | 6 | Least squares with mini-batches | [R](code/fig68.R) | [RDS](data/fig68.rds) | [a](figures/figure-6-1.png) · [b](figures/figure-6-2.png) · [c](figures/figure-6-3.png) · [d](figures/figure-6-4.png) |
-| 7 | Gaussian mean estimation, fixed-seed replication | [Notebook](notebooks/Figure_07_Gaussian_Mean.ipynb) | [CSV](data/figure_07_curves.csv) | [Left](figures/figure-7-left.png) · [Right](figures/figure-7-right.png) |
+| 7 | Gaussian mean estimation with four constant learning rates | [Notebook](notebooks/Figure_07_Gaussian_Mean.ipynb) | [CSV](data/figure_07_curves.csv) | [Left](figures/figure-7-left.png) · [Right](figures/figure-7-right.png) |
 | 8 | Asymmetric regression, ω ≈ 0.846675 | [R](code/fig68.R) · [Panels](code/render68.R) | [RDS](data/fig68.rds) | [a](figures/figure-8-1.png) · [b](figures/figure-8-2.png) · [c](figures/figure-8-3.png) · [d](figures/figure-8-4.png) |
 | 9 | Scalar least squares | [Python](code/fig9_10.py) | [NPZ](data/fig9.npz) | [Left](figures/figure-9-left.png) · [Right](figures/figure-9-right.png) |
 | 10 | Expectile regression, mean squared error | [Python](code/fig9_10.py) | [NPZ](data/fig10.npz) | [Left](figures/figure-10-left.png) · [Right](figures/figure-10-right.png) |

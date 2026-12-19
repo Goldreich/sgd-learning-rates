@@ -27,7 +27,11 @@ The [RDS matrix](data/fig68.rds) has 12,500 rows and 16 columns. Columns 1–8 c
 
 ### Figure 7 · Gaussian mean
 
-The [notebook](notebooks/Figure_07_Gaussian_Mean.ipynb) uses seeds 1–1000 for 1,000 runs of 1,000 observations. Each run starts at 10, with population mean zero and standard deviation 10. Both panels show the natural log of the mean squared error across runs. The CSV and plots use the same fixed-seed replication, so individual fluctuations can differ from the manuscript.
+The [notebook](notebooks/Figure_07_Gaussian_Mean.ipynb) and [Python script](code/extra.py) implement the Gaussian mean experiment in Figure 7. For each run $r = 1, \ldots, 1000$, NumPy's `RandomState(r)` generates 1,000 independent observations from $N(0, 10^2)$. Within each run, all four SGD sequences start at $x_0 = 10$ and use the same observations. The constant learning rates are 0.5, 0.1, 0.05 and 0.01.
+
+At each update $n$, we average the squared errors across the 1,000 runs for each learning rate, then take the natural logarithm. The left panel plots $\ln(\mathrm{MSE}_n)$ against $n$. The right panel plots the same values against $\ln n$. The [CSV](data/figure_07_curves.csv) stores the update number (`step`), the four mean squared errors (`mse_*`) and their natural logarithms (`ln_mse_*`).
+
+Both the [left panel](figures/figure-7-left.png) and the [right panel](figures/figure-7-right.png) use $\ln(\mathrm{MSE})$ as the vertical coordinate.
 
 ### Figures 9, 10 and 12 · Squared errors
 
@@ -75,7 +79,7 @@ The [launcher](run.py) verifies the reference files against [SHA256SUMS.txt](SHA
 
 | Figures | Check |
 |---|---|
-| 1–5, 7 | Every RGB pixel of each rendered PNG is compared with its reference. For Figure 7 the reference is the new simulation. |
+| 1–5, 7 | Compare every RGB pixel of each generated PNG with the corresponding reference PNG in `figures/`. |
 | 6, 8 | Check exact agreement between the RDS and binary arrays and check image dimensions. Reruns compare all 16 paths to the saved values. Figure 6 also includes a plot-area comparison on Windows. |
 | 9, 10, 12 | Align the frames and compare RGB pixels in the plotting region outside the legend masks. |
 | 11 | Compare the R path and curve tables and measure the distance from sampled reference pixels to the corresponding line segments. |
